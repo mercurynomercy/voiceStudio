@@ -1,0 +1,35 @@
+{
+  "referenceScripts": {
+    "zh": [
+      "今天早上起得有点晚，赶地铁的时候差点没赶上。不过还好，到公司的时候刚好九点，还顺手买了一杯热咖啡。",
+      "周末我打算去附近的公园走走，天气预报说是晴天。如果你有空的话，我们可以一起去，顺便找个地方吃午饭。",
+      "这个问题其实不难，我们先把需求整理清楚，再分成几个小步骤来做。有什么不明白的地方，随时问我就好。",
+      "我最近在看一本关于旅行的书，作者去过很多地方，写得特别有画面感。看完以后，我也很想出去走一走。",
+      "刚才路过楼下的面包店，闻到一股很香的味道，就进去买了两个牛角包。你要不要尝一个？还是热的呢。"
+    ],
+    "en": [
+      "I woke up a little late this morning, so I grabbed a coffee on the way and made it to the office just before nine. Not a bad start, honestly.",
+      "This weekend I'm thinking of walking down to the park by the river. The forecast says it'll be sunny, so if you're free, we could grab lunch afterwards.",
+      "The problem isn't as hard as it looks. Let's write down what we need first, then break it into a few small steps. Just ask me if anything's unclear.",
+      "I've been reading a book about a woman who cycled across three countries. The way she describes each place makes me want to pack a bag and go.",
+      "On my way home I passed the little bakery on the corner and couldn't resist, so I bought two croissants. Want one? They're still warm."
+    ]
+  },
+  "recordingTips": [
+    "安静房间，离麦克风 20–30 cm，不要有回声、背景音乐或其他人声",
+    "用平时说话的语气，不要刻意表演——情绪由 App 自动生成",
+    "单声道 wav，44.1k 或 48kHz，16-bit；峰值在 -6 dB 左右，不要爆音",
+    "前后各留约 0.3 秒静音；最终长度 5–15 秒（8–12 秒最佳）",
+    "ref.txt 要和实际读出来的内容逐字一致（包括口误时要改文本或重录）"
+  ],
+  "emotionSentences": {
+    "happy":       { "zh": "太好了，我终于等到这一天了！", "en": "This is amazing! I can't believe it actually worked!" },
+    "sad":         { "zh": "原来……一切都回不去了。", "en": "I really thought it would be different this time… but it isn't." },
+    "angry":       { "zh": "你到底有没有在听我说话！", "en": "How many times do I have to tell you? Stop touching my things!" },
+    "afraid":      { "zh": "等、等一下，那边是不是有什么东西？", "en": "Wait… did you hear that? I think someone's outside the door." },
+    "disgusted":   { "zh": "呃，这是什么味道，快拿走。", "en": "Ugh, what is that smell? Get it away from me." },
+    "melancholic": { "zh": "下雨的时候，总会想起以前的事。", "en": "Whenever it rains, I end up thinking about the old days." },
+    "surprised":   { "zh": "诶？真的假的，你怎么会在这里？", "en": "Wait, what? You're here? Since when?" },
+    "calm":        { "zh": "今天的安排就是这样，我们按计划进行。", "en": "Alright, here's the plan for today. We'll take it one step at a time." }
+  }
+}

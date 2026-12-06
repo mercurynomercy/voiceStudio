@@ -1,0 +1,22 @@
+# 用户数据：绝不提交
+Voices/
+Takes/
+models/
+*.wav
+*.npz
+*.safetensors
+.cache/
+
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
+
+# App 自带角色（随源码分发，例外放行）
+!IndexVoice/Resources/BuiltinVoices/
+!IndexVoice/Resources/BuiltinVoices/**
+# 仅本机的自带角色：只打进自己构建的 App，不提交、不上传
+IndexVoice/Resources/BuiltinVoicesLocal/
