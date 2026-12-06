@@ -3,6 +3,11 @@ Voices/
 Takes/
 models/
 *.wav
+*.mp3
+*.m4a
+*.flac
+*.aiff
+*.ogg
 *.npz
 *.safetensors
 .cache/
@@ -15,8 +20,5 @@ DerivedData/
 *.xcworkspace/xcuserdata/
 .DS_Store
 
-# App 自带角色（随源码分发，例外放行）
-!IndexVoice/Resources/BuiltinVoices/
-!IndexVoice/Resources/BuiltinVoices/**
-# 仅本机的自带角色：只打进自己构建的 App，不提交、不上传
+# 所有声音都只在本地，不提交、不上传（自带角色放这里，只打进自己构建的 App）
 IndexVoice/Resources/BuiltinVoicesLocal/

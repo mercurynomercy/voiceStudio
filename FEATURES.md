@@ -93,9 +93,9 @@ IndexVoice 是一个 macOS 原生的本地声音克隆 / 配音工具，推理�
 
 ### 5.2 自带角色 ✅
 
-- 自带角色放在两个目录里，格式和普通角色文件夹相同：
-  - `IndexVoice/Resources/BuiltinVoices/`：随源码提交（目前为空）。放进这里的声音会公开，请确认有分发权。
+- 自带角色的格式和普通角色文件夹相同：
   - `IndexVoice/Resources/BuiltinVoicesLocal/`：只打进你自己构建的 App，被 `.gitignore` 排除，不进仓库。目前有「清润女声」「猴哥」。
+  - `IndexVoice/Resources/BuiltinVoices/`：只放一份说明。规则是**所有声音都只在本地、不上传**，`.gitignore` 会忽略所有音频文件。
 - 完成初始化向导后，自带角色会自动复制到你的角色库，和普通角色一样使用。
 - 已经复制过的会记在 config 里。之后你删掉它，也不会被自动恢复。
 - 不包含音色缓存（缓存和模型版本绑定），第一次使用时自动生成。

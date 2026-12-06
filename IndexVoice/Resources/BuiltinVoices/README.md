@@ -1,7 +1,8 @@
-# 自带角色（随源码提交）
+# 自带角色
 
-每个子文件夹是一个角色，格式和普通角色文件夹相同：`ref.wav`、`ref.txt`、`avatar.png`、`meta.json`、`emotions/`。
-不要放 `.cache/`。App 首次启动时把它们复制到用户的角色库。
+规则：所有声音都只在本地，不进仓库。
 
-只想打进自己构建的 App、不想进仓库的角色，放到 `../BuiltinVoicesLocal/`（已被 .gitignore 排除）。
-放进这里的声音会公开，请确认你有权分发。
+自带角色请放在 `../BuiltinVoicesLocal/<角色名>/`。这个目录被 .gitignore 排除，只会打进你自己构建的 App。
+格式和普通角色文件夹相同：`ref.wav`、`ref.txt`、`avatar.png`、`meta.json`、`emotions/`，不要放 `.cache/`。
+
+本目录只保留这份说明。`.gitignore` 会忽略所有音频文件，所以放在这里的声音也提交不了。
