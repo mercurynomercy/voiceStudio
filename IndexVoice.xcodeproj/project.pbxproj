@@ -11,7 +11,6 @@
 		06824FD7F526A9E12906E5C2 /* BackendManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6538CBD5F25D359748CE6C22 /* BackendManager.swift */; };
 		1A589821E24497424E5FE2AD /* VoiceLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A921291D1206C2D0E784D371 /* VoiceLibrary.swift */; };
 		1BE71E23FC284CC4C6EAFD81 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2D82EC10DCF8B2C01314F6 /* Components.swift */; };
-		1F678E872532B15685DA4C76 /* BuiltinVoicesLocal in Resources */ = {isa = PBXBuildFile; fileRef = 557B26660C80B511487064C9 /* BuiltinVoicesLocal */; };
 		2286BF301DD96B3636936900 /* PathsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285C11D1F5276E5617FC6B44 /* PathsStore.swift */; };
 		2EAF5B309B4C38C44C6A6975 /* ModelDirValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD42469F1C3E9E5EB46F6D6 /* ModelDirValidator.swift */; };
 		2F637E7288BA5DDC88F1A6DD /* Scripts.json in Resources */ = {isa = PBXBuildFile; fileRef = C7B237EA875B2C292D2B855F /* Scripts.json */; };
@@ -36,7 +35,6 @@
 		875FE9BAE250D19DD11C8F4D /* VoiceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39B681C7E36FC03BAF37C2D3 /* VoiceListView.swift */; };
 		87CEEA1935B10266AFFAB653 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29CA4115AEE188CB8DEECA5C /* StudioView.swift */; };
 		889826ED7AD4A3EE6625029E /* IndexVoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8753AF57D8C8BCE223E2BE60 /* IndexVoiceApp.swift */; };
-		8E8C7058B40BF6C40FD6D4D0 /* BuiltinVoices in Resources */ = {isa = PBXBuildFile; fileRef = 9E803468222C64DFC3FC555D /* BuiltinVoices */; };
 		92DA2B0DD3E05A9ABEB64694 /* EmotionLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC94EFCE81F960D28C351A0F /* EmotionLibraryView.swift */; };
 		9470E92CF897D49FA1D5CB4F /* Composer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00F68A5802A4882066C2A406 /* Composer.swift */; };
 		9564A15FF04429A64FE013F7 /* RecentTakesPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A684E4D85F000AA861A22CF /* RecentTakesPanel.swift */; };
@@ -56,7 +54,6 @@
 		C9F613738094A644AAD3084E /* VoiceImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C590A8A1F1A542A926A2C90 /* VoiceImporter.swift */; };
 		CDDCBF5CAB9D5D1E4C9B7112 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D255DC87B152367300D9CA3 /* Localization.swift */; };
 		D269A5004CDA291220F209F1 /* GitGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E9CF86B40BF79C69862D8E /* GitGuard.swift */; };
-		D442F6886D51D7B2FB3B43DF /* BuiltinVoices.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC64F9E2B170B45B41528FC6 /* BuiltinVoices.swift */; };
 		DC0B2331290AA97B95323A79 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294134FF97040CD98B932239 /* Theme.swift */; };
 		DCC891238FECF8F504B75A1D /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87D81A7060930AF0CD6367B /* Voice.swift */; };
 		DDE8DFA0E3142A30B5EEC0B9 /* VoicePickerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00F2BDD76E3328ECF69FD84 /* VoicePickerBar.swift */; };
@@ -92,7 +89,6 @@
 		530188AEC4A4CEC4C6A3D7FC /* JobQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobQueue.swift; sourceTree = "<group>"; };
 		5358BE4671A01ED2DB600D2F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		54AE15F5ADD38CCA566329F5 /* ScriptEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptEditor.swift; sourceTree = "<group>"; };
-		557B26660C80B511487064C9 /* BuiltinVoicesLocal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BuiltinVoicesLocal; path = IndexVoice/Resources/BuiltinVoicesLocal; sourceTree = SOURCE_ROOT; };
 		592E2DD94EE6D72CEF636385 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		64CF7BD3BFB2F9129E6F068A /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		6538CBD5F25D359748CE6C22 /* BackendManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendManager.swift; sourceTree = "<group>"; };
@@ -108,7 +104,6 @@
 		8D255DC87B152367300D9CA3 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		9A684E4D85F000AA861A22CF /* RecentTakesPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentTakesPanel.swift; sourceTree = "<group>"; };
 		9BAAE3E99F0B514144E19489 /* PathRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathRow.swift; sourceTree = "<group>"; };
-		9E803468222C64DFC3FC555D /* BuiltinVoices */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BuiltinVoices; path = IndexVoice/Resources/BuiltinVoices; sourceTree = SOURCE_ROOT; };
 		A1CF9FF914A4342969DC6F0E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A49684C5E51298D9266721DB /* EmotionSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionSamples.swift; sourceTree = "<group>"; };
 		A890911C6A94E818C8B19DC8 /* BatchImportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchImportSheet.swift; sourceTree = "<group>"; };
@@ -130,7 +125,6 @@
 		E3A257CC49330EB871206ED6 /* ImportWizard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWizard.swift; sourceTree = "<group>"; };
 		E6F0C93C5BC8CFDEA0058CCC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		E91DF99F39347AA5C71D3577 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		EC64F9E2B170B45B41528FC6 /* BuiltinVoices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltinVoices.swift; sourceTree = "<group>"; };
 		EDC361C6D9153A84161CB762 /* LongTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongTextView.swift; sourceTree = "<group>"; };
 		EF428139AF136BD36E01417E /* AdvancedPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedPopover.swift; sourceTree = "<group>"; };
 		F0A7C4086D826FCB4D3A4BBB /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
@@ -290,8 +284,6 @@
 			isa = PBXGroup;
 			children = (
 				E91DF99F39347AA5C71D3577 /* Assets.xcassets */,
-				9E803468222C64DFC3FC555D /* BuiltinVoices */,
-				557B26660C80B511487064C9 /* BuiltinVoicesLocal */,
 				BD838CE2AB37784F9BA1D479 /* IndexVoice.entitlements */,
 				5358BE4671A01ED2DB600D2F /* Info.plist */,
 				25611909EF9A84D64E890B8A /* InfoPlist.xcstrings */,
@@ -408,7 +400,6 @@
 		E63321D9469A7890BC45F856 /* Library */ = {
 			isa = PBXGroup;
 			children = (
-				EC64F9E2B170B45B41528FC6 /* BuiltinVoices.swift */,
 				A49684C5E51298D9266721DB /* EmotionSamples.swift */,
 				BAA1DF224AF6E9C6E0687407 /* SpeakerCache.swift */,
 				B87D81A7060930AF0CD6367B /* Voice.swift */,
@@ -481,8 +472,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				AFF7B9132EC67BD6362B4693 /* Assets.xcassets in Resources */,
-				8E8C7058B40BF6C40FD6D4D0 /* BuiltinVoices in Resources */,
-				1F678E872532B15685DA4C76 /* BuiltinVoicesLocal in Resources */,
 				4105D78767C1C16E0E37796C /* InfoPlist.xcstrings in Resources */,
 				7844E581AD53E25956FC44AA /* Localizable.xcstrings in Resources */,
 				2F637E7288BA5DDC88F1A6DD /* Scripts.json in Resources */,
@@ -506,7 +495,6 @@
 				06824FD7F526A9E12906E5C2 /* BackendManager.swift in Sources */,
 				F3C6700352FC9CB5F0E79F57 /* BackendView.swift in Sources */,
 				A188E8E454F9976246904C04 /* BatchImportSheet.swift in Sources */,
-				D442F6886D51D7B2FB3B43DF /* BuiltinVoices.swift in Sources */,
 				1BE71E23FC284CC4C6EAFD81 /* Components.swift in Sources */,
 				9470E92CF897D49FA1D5CB4F /* Composer.swift in Sources */,
 				4CB64EC8AB43CC72F2CF7B64 /* DebugHooks.swift in Sources */,

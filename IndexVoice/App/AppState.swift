@@ -136,7 +136,6 @@ final class AppState {
     /// 路径变化后刷新各个 store
     func applyPaths() {
         library.setRoot(paths.voicesURL)
-        installBuiltinVoices()
         takes.setRoot(paths.takesURL)
         backend.refreshInstalledState()
         if selectedVoiceName == nil {
@@ -147,19 +146,6 @@ final class AppState {
                         ?? self.library.sortedVoices.first?.name
                 }
             }
-        }
-    }
-
-    /// 首次遇到的自带角色复制到角色库（后台线程：~/Documents 可能触发隐私授权而阻塞）
-    func installBuiltinVoices() {
-        guard paths.config.setupCompleted, let root = paths.voicesURL else { return }
-        let already = Set(paths.config.installedBuiltinVoices ?? [])
-        guard !Set(BuiltinVoices.names).isSubset(of: already) else { return }
-        Task {
-            let done = await Task.detached { BuiltinVoices.install(into: root, alreadyInstalled: already) }.value
-            guard !done.isEmpty else { return }
-            self.paths.config.installedBuiltinVoices = Array(already.union(done)).sorted()
-            self.library.rescan()
         }
     }
 

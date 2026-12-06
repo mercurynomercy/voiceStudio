@@ -37,7 +37,7 @@ open /Applications/IndexVoice.app
 
 ## 数据与代码分离
 
-源码仓库里没有任何声音、生成结果或权重。只想打进自己构建的 App 的自带角色，放在 `IndexVoice/Resources/BuiltinVoicesLocal/`（已被 git 忽略）。`.gitignore` 忽略 `Voices/ Takes/ models/ *.wav *.npz *.safetensors .cache/`。
+源码仓库和 `.app` 里都没有任何声音、生成结果或权重。声音只存放在你选的角色库目录里。`.gitignore` 忽略 `Voices/ Takes/ models/ *.wav *.npz *.safetensors .cache/`。
 如果你选的数据目录位于某个 Git 仓库内，App 会显示警告，并可以一键写入该仓库的 `.gitignore`。
 
 角色文件夹格式见需求文档第 2.2 节：`avatar.png`、`ref.wav`、`ref.txt`、`meta.json`、`emotions/`（8 种情绪样本 + `manifest.json`）、

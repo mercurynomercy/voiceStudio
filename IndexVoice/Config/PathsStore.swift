@@ -65,8 +65,6 @@ nonisolated struct AppConfig: Codable, Sendable {
     // 未完成任务（退出时写入）
     var pendingSampleJobs: [PendingSampleJob] = []
     var recentVoices: [String] = []
-    /// 已复制到角色库的自带角色（可选字段，兼容旧 config）；删除后不再恢复
-    var installedBuiltinVoices: [String]?
 }
 
 nonisolated struct PendingSampleJob: Codable, Hashable, Sendable {

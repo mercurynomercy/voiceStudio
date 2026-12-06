@@ -24,18 +24,6 @@ targets:
     platform: macOS
     sources:
       - path: IndexVoice
-        excludes:
-          - "Resources/BuiltinVoices/**"
-          - "Resources/BuiltinVoicesLocal/**"
-      - path: IndexVoice/Resources/BuiltinVoices
-        type: folder
-        buildPhase: resources
-        optional: true
-      # 仅本机的自带角色（.gitignore 排除；目录不存在时跳过）
-      - path: IndexVoice/Resources/BuiltinVoicesLocal
-        type: folder
-        buildPhase: resources
-        optional: true
       - path: scripts/setup.sh
         buildPhase: resources
     settings:

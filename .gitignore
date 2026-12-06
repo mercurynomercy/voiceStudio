@@ -1,4 +1,4 @@
-# 用户数据：绝不提交
+# 用户数据：所有声音都只在本地，绝不提交
 Voices/
 Takes/
 models/
@@ -20,5 +20,3 @@ DerivedData/
 *.xcworkspace/xcuserdata/
 .DS_Store
 
-# 所有声音都只在本地，不提交、不上传（自带角色放这里，只打进自己构建的 App）
-IndexVoice/Resources/BuiltinVoicesLocal/
