@@ -28,6 +28,8 @@ final class BackendManager {
     private(set) var lastRTF: Double?
     private(set) var lastElapsed: Double?
     private(set) var loadedModel: String?
+    /// 后端进程物理内存占用（phys_footprint，MB）
+    private(set) var memoryMB: Int?
     private(set) var pythonVersion = ""
     private(set) var uvVersion = ""
 
@@ -35,7 +37,6 @@ final class BackendManager {
     @ObservationIgnored private var intentionalStop = false
     @ObservationIgnored private var restartedOnce = false
     @ObservationIgnored private var healthTask: Task<Void, Never>?
-    @ObservationIgnored private var idleTask: Task<Void, Never>?
     @ObservationIgnored private var logHandle: FileHandle?
     @ObservationIgnored private let paths: PathsStore
     @ObservationIgnored private var startedAt = Date()
@@ -93,6 +94,7 @@ final class BackendManager {
         env["PYTHONUNBUFFERED"] = "1"
         env["TOKENIZERS_PARALLELISM"] = "false"
         env["INDEXVOICE_PARENT_PID"] = "\(ProcessInfo.processInfo.processIdentifier)"
+        env["INDEXVOICE_IDLE_UNLOAD_S"] = "\(paths.config.idleUnloadMinutes * 60)"
         return env
     }
 
@@ -126,6 +128,7 @@ final class BackendManager {
                 try: os.kill(_ppid, 0)
                 except OSError: os._exit(0)
         threading.Thread(target=_watch, daemon=True).start()
+        \(Self.memoryManagerPy)
         sys.argv = ["uvicorn", "mlx_indextts.api_server:app", "--host", "127.0.0.1", "--port", "\(port)"]
         runpy.run_module("uvicorn", run_name="__main__")
         """
@@ -176,6 +179,7 @@ final class BackendManager {
         try? FileManager.default.removeItem(at: pidURL)
         status = isInstalled ? .stopped : .notInstalled
         loadedModel = nil
+        memoryMB = nil
         append(L("[IndexVoice] 后端已停止"))
     }
 
@@ -199,11 +203,11 @@ final class BackendManager {
 
     /// 等待就绪（必要时启动），供任务队列调用
     func ensureReady(timeout: TimeInterval = 180) async throws {
-        if status.isReady { touch(); return }
+        if status.isReady { return }
         if process == nil { start() }
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
-            if status.isReady { touch(); return }
+            if status.isReady { return }
             if case .error(let m) = status { throw APIError(message: m) }
             if status == .notInstalled { throw APIError(message: L("后端未安装，请在「工具 / 后端」页运行安装")) }
             try await Task.sleep(for: .milliseconds(300))
@@ -213,22 +217,167 @@ final class BackendManager {
 
     func recordGeneration(rtf: Double?, elapsed: Double?) {
         lastRTF = rtf; lastElapsed = elapsed
-        touch()
     }
 
-    // MARK: 空闲卸载（后端没有 unload 接口，通过停止进程释放内存；下次任务自动启动）
+    // MARK: 内存管理（注入到后端进程，见 memoryManagerPy）
+    //
+    // 实测（IndexTTS 2.5 fp16，M 系列）：模型加载后空闲时进程占用 22–35 GB（MLX/MPS 缓冲池不归还），
+    // 每次推理后清缓存 → 约 9 GB；进程内卸载模型 → 约 0.6 GB，下次生成只多约 4 秒（无需重启进程）。
 
-    func touch() {
-        idleTask?.cancel()
-        let minutes = paths.config.idleUnloadMinutes
-        guard minutes > 0 else { return }
-        idleTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(Double(minutes) * 60))
-            guard !Task.isCancelled, let self else { return }
-            self.append(String(localized: "[IndexVoice] 空闲 \(minutes) 分钟，卸载模型"))
-            await self.stop()
+    /// 把「空闲卸载」设置推送给运行中的后端（启动时通过环境变量传入，这里用于设置变更后即时生效）
+    func applyIdleSetting() {
+        guard status.isReady, let client else { return }
+        let seconds = paths.config.idleUnloadMinutes * 60
+        Task { try? await client.setIdleUnload(seconds: seconds) }
+    }
+
+    /// 立即卸载模型（后端正在推理时不卸载）
+    func unloadNow() async {
+        guard status.isReady, let client else { return }
+        do {
+            let r = try await client.unload()
+            if r.busy == true {
+                append(L("[IndexVoice] 后端正在推理，稍后再卸载"))
+            } else {
+                append(String(localized: "[IndexVoice] 已卸载模型：\(r.footprintBeforeMb ?? 0) MB → \(r.footprintAfterMb ?? 0) MB"))
+                memoryMB = r.footprintAfterMb
+                loadedModel = nil
+            }
+        } catch {
+            append(String(localized: "[IndexVoice] 卸载失败：\(error.localizedDescription)"))
         }
     }
+
+    /// 后端启动脚本的一部分：
+    /// - 把 api_server.runtime_lock 换成会记录最近活动时间的锁（所有推理接口都在这个锁里执行）
+    /// - 后台线程：每次推理结束 2 秒后清理 MLX / MPS / malloc 缓存；空闲超过 N 秒后卸载模型（含 Qwen）
+    /// - 只在拿得到锁时动手，所以绝不会打断正在进行的推理；下次请求由 runtime 自动重新加载
+    /// - 额外接口：POST /indexvoice/config、POST /indexvoice/unload、GET /indexvoice/memory
+    /// 后端代码若有变动导致注入失败，只打印警告，后端照常运行。
+    private static let memoryManagerPy = """
+    def _iv_install_memory_manager():
+        import gc, ctypes
+        from mlx_indextts import api_server as srv
+
+        def footprint_mb():
+            try:
+                class RU(ctypes.Structure):  # rusage_info_v4：phys_footprint 位于偏移 72
+                    _fields_ = [("pad", ctypes.c_uint8 * 72), ("fp", ctypes.c_uint64), ("rest", ctypes.c_uint8 * 512)]
+                ru = RU()
+                if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 4, ctypes.byref(ru)) == 0:
+                    return int(ru.fp // 1048576)
+            except Exception:
+                pass
+            return None
+
+        class TrackingLock:
+            def __init__(self):
+                self.raw = threading.Lock()
+                self.last = time.monotonic()
+                self.dirty = False
+            def acquire(self, blocking=True, timeout=-1):
+                return self.raw.acquire(blocking, timeout)
+            def release(self):
+                self.last = time.monotonic()
+                self.dirty = True
+                self.raw.release()
+            def locked(self):
+                return self.raw.locked()
+            def __enter__(self):
+                self.raw.acquire()
+                return self
+            def __exit__(self, *exc):
+                self.release()
+
+        lock = TrackingLock()
+        srv.runtime_lock = lock
+        cfg = {"idle_unload_s": float(os.environ.get("INDEXVOICE_IDLE_UNLOAD_S") or 0)}
+
+        def release_caches():
+            gc.collect()
+            if "torch" in sys.modules:
+                try:
+                    import torch
+                    if torch.backends.mps.is_available():
+                        torch.mps.empty_cache()
+                except Exception:
+                    pass
+            if "mlx.core" in sys.modules:
+                try:
+                    import mlx.core as mx
+                    mx.clear_cache()
+                except Exception:
+                    pass
+            try:
+                ctypes.CDLL(None).malloc_zone_pressure_relief(None, 0)
+            except Exception:
+                pass
+
+        def unload_locked():
+            had = srv.runtime._model is not None
+            q = sys.modules.get("mlx_indextts.qwen_emotion")
+            if q is not None:
+                try:
+                    for m in list(q._QWEN_EMOTION_CACHE.values()):
+                        m.unload()
+                    q._QWEN_EMOTION_CACHE.clear()
+                except Exception:
+                    pass
+            srv.runtime.unload()
+            release_caches()
+            lock.dirty = False
+            return had
+
+        def janitor():
+            while True:
+                time.sleep(2)
+                quiet = time.monotonic() - lock.last
+                idle = cfg["idle_unload_s"]
+                want_unload = idle > 0 and srv.runtime._model is not None and quiet >= idle
+                want_trim = lock.dirty and quiet >= 2
+                if not (want_unload or want_trim) or not lock.raw.acquire(blocking=False):
+                    continue
+                try:
+                    if want_unload:
+                        before = footprint_mb()
+                        unload_locked()
+                        print(f"[IndexVoice] idle {int(idle)}s, model unloaded: {before} MB -> {footprint_mb()} MB", flush=True)
+                    else:
+                        release_caches()
+                        lock.dirty = False
+                finally:
+                    lock.raw.release()  # 不算作推理活动
+
+        def set_config(body: dict) -> dict:
+            if "idle_unload_s" in body:
+                cfg["idle_unload_s"] = max(0.0, float(body["idle_unload_s"] or 0))
+            return dict(cfg)
+
+        def unload() -> dict:
+            if not lock.raw.acquire(blocking=False):
+                return {"unloaded": False, "busy": True}
+            try:
+                before = footprint_mb()
+                had = unload_locked()
+                return {"unloaded": had, "busy": False, "footprint_before_mb": before, "footprint_after_mb": footprint_mb()}
+            finally:
+                lock.raw.release()
+
+        def memory() -> dict:
+            return {"footprint_mb": footprint_mb(), "loaded": srv.runtime._model is not None,
+                    "idle_unload_s": cfg["idle_unload_s"]}
+
+        srv.app.add_api_route("/indexvoice/config", set_config, methods=["POST"])
+        srv.app.add_api_route("/indexvoice/unload", unload, methods=["POST"])
+        srv.app.add_api_route("/indexvoice/memory", memory, methods=["GET"])
+        threading.Thread(target=janitor, daemon=True).start()
+        print(f"[IndexVoice] memory manager on (idle unload: {cfg['idle_unload_s']:.0f}s)", flush=True)
+
+    try:
+        _iv_install_memory_manager()
+    except Exception as _e:
+        print(f"[IndexVoice] memory manager disabled: {_e!r}", flush=True)
+    """
 
     // MARK: 健康检查
 
@@ -243,10 +392,10 @@ final class BackendManager {
                         if self.status != .ready {
                             self.append(String(format: L("[IndexVoice] 后端就绪（%.1f 秒）"), Date().timeIntervalSince(self.startedAt)))
                             self.restartedOnce = false
-                            self.touch()
                         }
                         self.status = .ready
                         self.loadedModel = h.model
+                        self.memoryMB = (try? await client.memory())?.footprintMb
                     }
                 } catch {
                     if self.status == .ready { self.status = .starting }

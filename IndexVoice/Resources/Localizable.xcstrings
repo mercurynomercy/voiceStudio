@@ -2,6 +2,86 @@
   "sourceLanguage": "zh-Hans",
   "version": "1.0",
   "strings": {
+    "2 分钟": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 min"
+          }
+        }
+      }
+    },
+    "10 分钟": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 min"
+          }
+        }
+      }
+    },
+    "卸载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unload"
+          }
+        }
+      }
+    },
+    "内存占用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "模型加载后会占用 20 GB 以上内存。每次生成结束都会清理缓存；空闲到时在后端进程内卸载模型（降到约 0.6 GB），下次生成自动重新加载，只多几秒。正在生成时不会卸载。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A loaded model can use over 20 GB of memory. Caches are cleared after every generation; when idle time runs out the model is unloaded inside the backend process (down to about 0.6 GB) and reloads automatically on the next generation, costing only a few seconds. The model is never unloaded mid-generation."
+          }
+        }
+      }
+    },
+    "[IndexVoice] 后端正在推理，稍后再卸载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[IndexVoice] Backend is busy generating; try unloading later"
+          }
+        }
+      }
+    },
+    "[IndexVoice] 已卸载模型：%lld MB → %lld MB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[IndexVoice] Model unloaded: %1$lld MB → %2$lld MB"
+          }
+        }
+      }
+    },
+    "[IndexVoice] 卸载失败：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[IndexVoice] Unload failed: %@"
+          }
+        }
+      }
+    },
     "\n样本未生成，点击 ▷ 外的区域选择；点虚线 Chip 两次排队生成": {
       "localizations": {
         "en": {
@@ -328,16 +408,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "[IndexVoice] Cleaned up leftover backend process %d"
-          }
-        }
-      }
-    },
-    "[IndexVoice] 空闲 %lld 分钟，卸载模型": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[IndexVoice] Idle for %lld min, unloading model"
           }
         }
       }
@@ -1448,16 +1518,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backend not installed. Run the installer on the Tools / Backend page"
-          }
-        }
-      }
-    },
-    "后端没有单独的卸载接口，空闲到时会停止后端进程释放内存，下次合成时自动重新启动。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The backend has no unload API, so when idle time runs out the backend process is stopped to free memory. It restarts automatically on the next synthesis."
           }
         }
       }

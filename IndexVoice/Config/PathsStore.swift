@@ -61,7 +61,7 @@ nonisolated struct AppConfig: Codable, Sendable {
     var exportFormat: ExportFormat = .wav
     // 后端
     var autoStartBackend = true
-    var idleUnloadMinutes = 0
+    var idleUnloadMinutes = 10
     // 未完成任务（退出时写入）
     var pendingSampleJobs: [PendingSampleJob] = []
     var recentVoices: [String] = []

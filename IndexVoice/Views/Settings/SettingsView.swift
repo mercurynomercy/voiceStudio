@@ -108,12 +108,14 @@ private struct BackendSettings: View {
             Toggle("启动 App 时自动启动后端", isOn: c.autoStartBackend)
             Picker("空闲后卸载模型（省内存）", selection: c.idleUnloadMinutes) {
                 Text("从不").tag(0)
-                Text("5 分钟").tag(5); Text(L("15 分钟")).tag(15); Text(L("30 分钟")).tag(30); Text(L("60 分钟")).tag(60)
+                Text(L("2 分钟")).tag(2); Text("5 分钟").tag(5); Text(L("10 分钟")).tag(10)
+                Text(L("15 分钟")).tag(15); Text(L("30 分钟")).tag(30); Text(L("60 分钟")).tag(60)
             }
-            Text("后端没有单独的卸载接口，空闲到时会停止后端进程释放内存，下次合成时自动重新启动。")
+            Text("模型加载后会占用 20 GB 以上内存。每次生成结束都会清理缓存；空闲到时在后端进程内卸载模型（降到约 0.6 GB），下次生成自动重新加载，只多几秒。正在生成时不会卸载。")
                 .font(Theme.caption).foregroundStyle(Theme.text3)
         }
         .formStyle(.grouped)
+        .onChange(of: app.paths.config.idleUnloadMinutes) { app.backend.applyIdleSetting() }
     }
 }
 

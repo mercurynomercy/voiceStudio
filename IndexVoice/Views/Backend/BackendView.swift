@@ -47,7 +47,13 @@ struct BackendView: View {
                 ModelDirPicker()
             }
             info(L("模型大小"), modelSize)
-            info(L("已加载"), app.backend.loadedModel ?? L("未加载（首次生成时加载）"))
+            HStack {
+                info(L("已加载"), app.backend.loadedModel ?? L("未加载（首次生成时加载）"))
+                if app.backend.loadedModel != nil {
+                    Button("卸载") { Task { await app.backend.unloadNow() } }.controlSize(.small)
+                }
+            }
+            info(L("内存占用"), app.backend.memoryMB.map { String(format: "%.1f GB", Double($0) / 1024) } ?? "-")
             info("Python", app.backend.pythonVersion.isEmpty ? "-" : app.backend.pythonVersion)
             info("uv", app.backend.uvVersion.isEmpty ? "-" : app.backend.uvVersion)
             info(L("后端目录"), app.paths.backendURL?.path ?? "-")

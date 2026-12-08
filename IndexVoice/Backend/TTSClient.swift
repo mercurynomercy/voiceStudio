@@ -32,6 +32,23 @@ nonisolated struct TTSClient: Sendable {
         return try JSONDecoder().decode(HealthResponse.self, from: data)
     }
 
+    // MARK: IndexVoice 内存管理接口（由 BackendManager 启动脚本注入，见 memoryManagerPy）
+
+    func memory() async throws -> MemoryResponse {
+        var req = URLRequest(url: baseURL.appendingPathComponent("indexvoice/memory"))
+        req.timeoutInterval = 2
+        let (data, _) = try await Self.session.data(for: req)
+        return try JSONDecoder().decode(MemoryResponse.self, from: data)
+    }
+
+    func setIdleUnload(seconds: Int) async throws {
+        let _: [String: Double] = try await post("indexvoice/config", ["idle_unload_s": seconds])
+    }
+
+    func unload() async throws -> UnloadResponse {
+        try await post("indexvoice/unload", [String: String]())
+    }
+
     private func post<B: Encodable, R: Decodable>(_ path: String, _ body: B) async throws -> R {
         var req = URLRequest(url: baseURL.appendingPathComponent(path))
         req.httpMethod = "POST"

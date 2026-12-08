@@ -72,6 +72,27 @@ nonisolated struct HealthResponse: Decodable, Sendable {
     var version: String?
 }
 
+nonisolated struct MemoryResponse: Decodable, Sendable {
+    var footprintMb: Int?
+    var loaded: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case footprintMb = "footprint_mb", loaded
+    }
+}
+
+nonisolated struct UnloadResponse: Decodable, Sendable {
+    var unloaded: Bool?
+    var busy: Bool?
+    var footprintBeforeMb: Int?
+    var footprintAfterMb: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case unloaded, busy
+        case footprintBeforeMb = "footprint_before_mb", footprintAfterMb = "footprint_after_mb"
+    }
+}
+
 nonisolated struct StreamEvent: Decodable, Sendable {
     var segmentIndex: Int?
     var segmentCount: Int?
